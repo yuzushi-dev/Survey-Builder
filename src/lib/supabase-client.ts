@@ -2,15 +2,8 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
-// Replace these with your actual Supabase URL and anon key
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
-
-// Check if we have valid values before creating the client
-if (!supabaseUrl || !supabaseKey) {
-  console.error(
-    'Supabase URL or key is missing. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.'
-  );
-}
+// Directly using the Supabase credentials
+const supabaseUrl = 'https://gtzcjxzllsrtaieopsgc.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0emNqeHpsbHNydGFpZW9wc2djIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDU0MTExMzUsImV4cCI6MjA2MDk4NzEzNX0.JNzTxTkIGWYy8WIwf1DuupBgCil9HzMKLR89AHZp108';
 
 export const supabase = createClient<Database>(supabaseUrl, supabaseKey);
