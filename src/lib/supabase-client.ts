@@ -1,6 +1,6 @@
 
 import { createClient } from '@supabase/supabase-js';
-import type { Database } from './database.types';
+import { Database } from '@/types/database';
 
 // Directly using the Supabase credentials
 const supabaseUrl = 'https://gtzcjxzllsrtaieopsgc.supabase.co';
