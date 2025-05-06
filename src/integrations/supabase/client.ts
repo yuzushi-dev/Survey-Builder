@@ -19,8 +19,13 @@ export const supabase = createClient<Database>(
       detectSessionInUrl: true,
       storage: localStorage,
       flowType: 'implicit'
+    },
+    global: {
+      // Remove any fetch interceptors that might be adding the columns parameter
+      fetch: undefined
     }
   }
 );
 
+// Add debug logging for request troubleshooting
 console.log('Supabase client initialized with storage:', typeof localStorage);
