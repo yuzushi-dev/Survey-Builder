@@ -22,10 +22,26 @@ export const supabase = createClient<Database>(
     },
     global: {
       // Remove any fetch interceptors that might be adding the columns parameter
-      fetch: undefined
+      fetch: undefined,
+      // Disable headers that might cause issues with RLS policies
+      headers: {}
+    },
+    db: {
+      // Ensure we're not using any custom behavior that might add query params
+      schema: 'public'
     }
   }
 );
 
 // Add debug logging for request troubleshooting
 console.log('Supabase client initialized with storage:', typeof localStorage);
+
+// Add helper function to check connection status
+export const checkSupabaseConnection = async () => {
+  try {
+    const { data, error } = await supabase.from('teams').select('id').limit(1);
+    return { ok: !error, error: error?.message };
+  } catch (err: any) {
+    return { ok: false, error: err.message };
+  }
+};
