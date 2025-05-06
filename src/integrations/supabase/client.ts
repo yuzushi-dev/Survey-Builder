@@ -14,10 +14,13 @@ export const supabase = createClient<Database>(
   SUPABASE_PUBLISHABLE_KEY,
   {
     auth: {
-      autoRefreshToken: true,
       persistSession: true,
+      autoRefreshToken: true,
       detectSessionInUrl: true,
+      storage: localStorage,
       flowType: 'implicit'
     }
   }
 );
+
+console.log('Supabase client initialized with storage:', typeof localStorage);
