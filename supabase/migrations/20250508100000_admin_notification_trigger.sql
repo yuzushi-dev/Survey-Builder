@@ -11,6 +11,8 @@ AS $$
 DECLARE
   v_email TEXT;
   v_name TEXT;
+  v_project_ref TEXT;
+  v_anon_key TEXT;
 BEGIN
   -- Only trigger for 'pending' status profiles
   IF NEW.status = 'pending' THEN
@@ -20,12 +22,18 @@ BEGIN
     -- Get user's name
     v_name := NEW.full_name;
     
-    -- Make HTTP request to edge function
-    -- This is done asynchronously, so it won't block the transaction
+    -- Get project reference and anon key for authentication
+    v_project_ref := 'gtzcjxzllsrtaieopsgc';
+    v_anon_key := 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0emNqeHpsbHNydGFpZW9wc2djIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDU0MTExMzUsImV4cCI6MjA2MDk4NzEzNX0.JNzTxTkIGWYy8WIwf1DuupBgCil9HzMKLR89AHZp108';
+    
+    -- Make HTTP request to edge function with authentication
     PERFORM
       net.http_post(
-        url:= concat('https://gtzcjxzllsrtaieopsgc.supabase.co/functions/v1/notify-admin'),
-        headers:= '{"Content-Type": "application/json"}'::jsonb,
+        url:= concat('https://', v_project_ref, '.supabase.co/functions/v1/notify-admin'),
+        headers:= json_build_object(
+          'Content-Type', 'application/json',
+          'Authorization', concat('Bearer ', v_anon_key)
+        )::jsonb,
         body:= json_build_object(
           'userId', NEW.id,
           'userEmail', v_email,
